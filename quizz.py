@@ -1,0 +1,147 @@
+"""
+Ce projet a pour but de remplacer Quizlet car pay-to-win
+Il n'y a pour l'instant que le mode TEST qui demande des réponses écrites et propose une correction et un score
+Il faut donc donner en argument le fichier de cartes et le nombre de cartes souhaité
+"""
+
+import json
+import random as rd
+import sys
+import csv
+import time 
+
+seed = round(time.time())
+
+path = sys.argv[1]
+if path[-3:] != ".csv":
+    path = path + ".csv"
+nombre_de_cartes = int(sys.argv[2])
+langage = sys.argv[3]
+rd.seed(seed)
+
+def convert_csv(path:str,nbcol:int): 
+    """
+    Gives the whole matrix of the csv file
+    path : input file
+    nbcol : number of columns of the csv file
+    """
+    with open(path,'r') as file:
+        csvreader = csv.reader(file)
+        result=[]
+        for row in csvreader:
+            temp = []
+            for i in range(int(nbcol)):
+                temp.append(row)
+            result.append(temp)
+        file.close()
+    return result
+
+def extract_cards(file_path:str):
+    """
+    Return a matrix containing all the content of file_path in JSON
+    """
+    file = open(file_path,encoding = 'UTF-8')
+    cards = json.load(file)
+    cartes = []
+    for item in (cards['valeurs']):
+        cartes.append([item['francais'],item["anglais"]])
+    file.close()
+    return cartes
+
+def permutation(n:int):
+    """
+    Renvoie une permutation de l'ensemble [|0,n-1|] en O(n)
+    """
+    if n < 1:
+        return []
+    permutation = []
+    absent = [True for i in range(n)]
+    while len(permutation) < n:
+        i = rd.randint(0,n-1)
+        if absent[i-1]:
+            permutation.append(i)
+            absent[i-1] = False
+    return permutation
+
+def affiche(couple,i):
+    """
+    Affiche joliment la définition et attend une réponse de l'utilisateur
+    couple : [clef,valeur]
+    i = 0 ou 1
+    """
+    print("---------------------")
+    couple[i].replace(";",",")
+    print(couple[i].replace(";",","))
+    reponse = str(input("-> "))
+    return reponse
+
+def normalize(string:str):
+    """
+    Normalise la chaîne de caractères en entrée
+    """
+    return "".join(letter.lower() for letter in string if letter.isalnum())
+
+def compare(str1,str2):
+    """
+    Compare deux chaînes de caractères et renvoie vrai si elles sont égales
+    """
+    s1 = normalize(str1)
+    s2 = normalize(str2)
+    return s1 == s2
+
+def format(mat):
+    """
+    La matrice obtenue du CSV est moche, cette fonction corrige ce défaut
+    """
+    res = []
+    for i in range(len(mat)):
+        res.append([mat[i][0][0].replace(";",","),mat[i][0][1].replace(";",",")]) 
+    return res
+
+def score_final(score):
+    """
+    Renvoie le nombre de point du joueur
+    """
+    res = 0
+    for i in range(len(score)):
+        if score[i][3]:
+            res += 1
+    return res
+
+def affiche_score(score):
+    """
+    Affiche le score du joueur à la fin de sa partie
+    Le score doit être formaté : [[valeur donnée, réponse attendue, réponse du joueur, succès],...]
+    """
+    for i in range(len(score)):
+        print("n°"+str(i+1),score[i][0] + " : ")
+        if score[i][3]:
+            print("Bien joué !")
+            print("La réponse est bien : " + score[i][1])
+        else:
+            print("Vous pouvez vous améliorer !")
+            print("Réponse attendue : " + score[i][1], "votre réponse : " + score[i][2])
+        print("-----------------------")
+    print("Score final : "+str(score_final(score))+"/"+str(nombre_de_cartes))
+    
+def test(cartes:list,langage:str):
+    """
+    def_first = 0 <=> fr donné
+    def_first = 1 <=> en donné
+    """
+    def_first = int(langage == "eng")
+    n = min(nombre_de_cartes,len(cartes))
+    score = []
+    sigma = permutation(len(cartes))
+    for i in range(n):
+        given = cartes[sigma[i]][def_first]
+        answer = cartes[sigma[i]][1-def_first]
+        user_output = affiche(cartes[sigma[i]],def_first)
+        score.append([given,answer,user_output,compare(answer,user_output)])
+    print("-----------------------------------------\n-----------------------------------------\n-----------------------------------------")
+    affiche_score(score)
+    
+
+
+mat = format(convert_csv(path,1))
+test(mat,langage)
