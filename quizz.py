@@ -107,8 +107,10 @@ def score_final(score):
     """
     res = 0
     for i in range(len(score)):
-        if score[i][3] <= 1:
+        if score[i][3] == 0: # Réponse exacte
             res += 1
+        elif score[i][3] <= 1: # Réponse partiellement bonne
+            res += 0.5
     return res
 
 def affiche_score(score):
