@@ -9,7 +9,9 @@ import random as rd
 import sys
 import csv
 import time 
+import colors as c
 import tools
+import os
 
 seed = round(time.time())
 
@@ -72,9 +74,12 @@ def affiche(couple,i):
     couple : [clef,valeur]
     i = 0 ou 1
     """
-    print("---------------------")
+    largeur =os.get_terminal_size().columns 
+    print("\033[2A", end="")
     couple[i].replace(";",",")
+    print(" "*largeur+"\n"+ "\033[1A", end="")
     print(couple[i].replace(";",","))
+    print(" "*largeur+"\n"+ "\033[1A", end="")
     reponse = str(input("-> "))
     return reponse
 
@@ -119,17 +124,16 @@ def affiche_score(score):
     Le score doit être formaté : [[valeur donnée, réponse attendue, réponse du joueur, succès],...]
     """
     for i in range(len(score)):
-        print("n°"+str(i+1),score[i][0] + " : ")
         if score[i][3] == 0: # La distance entre les chaînes de caractères est nulle
-            print("La réponse est bien : " + score[i][1])
-            print("Bien joué !")
+            print(c.CGREEN + score[i][0]+ " -> "+ score[i][1]+c.CBOLD+" ✔")
         elif score[i][3] <= 1:  # Les deux chaînes de caractères sont pratiquement identiques
-            print("Réponse attendue : " + score[i][1], "votre réponse : " + score[i][2])
-            print("C'est presque ça !")
+            print(c.CYELLOW + score[i][0] + " -> " + score[i][1]+ " ≈ " + score[i][2]+c.CBOLD+" ~")
         else:
-            print("Réponse attendue : " + score[i][1], "votre réponse : " + score[i][2])
-            print("C'est pas encore ça, vous pouvez vous améliorer !")
-        print("-----------------------")
+            if score[i][2] :
+                print(c.CRED + score[i][0] + " -> " + score[i][1]+ " ≠ " + score[i][2]+c.CBOLD+" X")
+            else:
+                print(c.CRED + score[i][0] + " -> " + score[i][1]+c.CBOLD+" X")
+        print(c.CEND)
     print("Score final : "+str(score_final(score))+"/"+str(nombre_de_cartes))
     
 def test(cartes:list,langage:str):
@@ -146,10 +150,12 @@ def test(cartes:list,langage:str):
         answer = cartes[sigma[i]][1-def_first]
         user_output = affiche(cartes[sigma[i]],def_first)
         score.append([given,answer,user_output,compare(answer,user_output)])
-    print("-----------------------------------------\n-----------------------------------------\n-----------------------------------------")
+    largeur =os.get_terminal_size().columns 
+    print("\n"+int(largeur*0.15)*" "+int(largeur*0.7) * "="+"\n")
     affiche_score(score)
     
 
-
+print("\n")
 mat = format(convert_csv(path,1))
 test(mat,langage)
+
