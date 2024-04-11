@@ -10,16 +10,12 @@ import sys
 import csv
 import time 
 import colors as c
-import tools
+import tools as tools
 import os
 
 seed = round(time.time())
 
 path = sys.argv[1]
-if path[-3:] != ".csv":
-    path = path + ".csv"
-if path[11:] != "vocabulaire":
-    path = "vocabulaire/" + path
 nombre_de_cartes = int(sys.argv[2])
 langage = sys.argv[3]
 rd.seed(seed)
