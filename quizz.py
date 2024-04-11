@@ -9,12 +9,15 @@ import random as rd
 import sys
 import csv
 import time 
+import tools
 
 seed = round(time.time())
 
 path = sys.argv[1]
 if path[-3:] != ".csv":
     path = path + ".csv"
+if path[11:] != "vocabulaire":
+    path = "vocabulaire/" + path
 nombre_de_cartes = int(sys.argv[2])
 langage = sys.argv[3]
 rd.seed(seed)
@@ -87,7 +90,7 @@ def compare(str1,str2):
     """
     s1 = normalize(str1)
     s2 = normalize(str2)
-    return s1 == s2
+    return tools.damerau_levenshtein_distance(s1,s2)
 
 def format(mat):
     """
@@ -104,7 +107,7 @@ def score_final(score):
     """
     res = 0
     for i in range(len(score)):
-        if score[i][3]:
+        if score[i][3] <= 1:
             res += 1
     return res
 
@@ -115,12 +118,15 @@ def affiche_score(score):
     """
     for i in range(len(score)):
         print("n°"+str(i+1),score[i][0] + " : ")
-        if score[i][3]:
-            print("Bien joué !")
+        if score[i][3] == 0: # La distance entre les chaînes de caractères est nulle
             print("La réponse est bien : " + score[i][1])
-        else:
-            print("Vous pouvez vous améliorer !")
+            print("Bien joué !")
+        elif score[i][3] <= 1:  # Les deux chaînes de caractères sont pratiquement identiques
             print("Réponse attendue : " + score[i][1], "votre réponse : " + score[i][2])
+            print("C'est presque ça !")
+        else:
+            print("Réponse attendue : " + score[i][1], "votre réponse : " + score[i][2])
+            print("C'est pas encore ça, vous pouvez vous améliorer !")
         print("-----------------------")
     print("Score final : "+str(score_final(score))+"/"+str(nombre_de_cartes))
     
