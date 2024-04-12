@@ -97,7 +97,6 @@ def update(path_everything:str,path_other:str):
     path_everything : file name containing all the words
     path_other : file name containing all the words you want to add
     The use of this function is strictly restricted to update the 'everything' file
-
     """
     if path_everything[:14] != "everything.csv":
         raise 
