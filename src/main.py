@@ -4,13 +4,11 @@ Il n'y a pour l'instant que le mode TEST qui demande des réponses écrites et p
 Il faut donc donner en argument le fichier de cartes et le nombre de cartes souhaité
 """
 
-import json
 import random as rd
 import sys
-import csv
 import time 
 import colors as c
-import tools as tools
+import tools
 import os
 
 seed = round(time.time())
@@ -19,50 +17,6 @@ path = sys.argv[1]
 nombre_de_cartes = int(sys.argv[2])
 langage = sys.argv[3]
 rd.seed(seed)
-
-def convert_csv(path:str,nbcol:int): 
-    """
-    Gives the whole matrix of the csv file
-    path : input file
-    nbcol : number of columns of the csv file
-    """
-    with open(path,'r') as file:
-        csvreader = csv.reader(file)
-        result=[]
-        for row in csvreader:
-            temp = []
-            for i in range(int(nbcol)):
-                temp.append(row)
-            result.append(temp)
-        file.close()
-    return result
-
-def extract_cards(file_path:str):
-    """
-    Return a matrix containing all the content of file_path in JSON
-    """
-    file = open(file_path,encoding = 'UTF-8')
-    cards = json.load(file)
-    cartes = []
-    for item in (cards['valeurs']):
-        cartes.append([item['francais'],item["anglais"]])
-    file.close()
-    return cartes
-
-def permutation(n:int):
-    """
-    Renvoie une permutation de l'ensemble [|0,n-1|] en O(n)
-    """
-    if n < 1:
-        return []
-    permutation = []
-    absent = [True for i in range(n)]
-    while len(permutation) < n:
-        i = rd.randint(0,n-1)
-        if absent[i-1]:
-            permutation.append(i)
-            absent[i-1] = False
-    return permutation
 
 def affiche(couple,i):
     """
@@ -140,7 +94,7 @@ def test(cartes:list,langage:str):
     def_first = int(langage == "eng")
     n = min(nombre_de_cartes,len(cartes))
     score = []
-    sigma = permutation(len(cartes))
+    sigma = tools.permutation(len(cartes))
     for i in range(n):
         given = cartes[sigma[i]][def_first]
         answer = cartes[sigma[i]][1-def_first]
@@ -152,6 +106,6 @@ def test(cartes:list,langage:str):
     
 
 print("\n")
-mat = format(convert_csv(path,1))
+mat = format(tools.convert_csv(path,1))
 test(mat,langage)
 
