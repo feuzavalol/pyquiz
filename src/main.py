@@ -64,15 +64,28 @@ def score_final(score):
     for i in range(len(score)):
         if score[i][3] == 0: # Réponse exacte
             res += 1
-        elif score[i][3] <= 1: # Réponse partiellement bonne
+        elif score[i][3] <= 1: # Réponse presque bonne
             res += 0.5
     return res
+
+def tri(score):
+    """
+    Tri la liste des réponses du joueur afin d'afficher : 
+     - Les erreurs (rouge) en dernier dans le terminal 
+     - Les approximations (orange) juste avant
+    """
+    for i in range(len(score)-1):
+        for j in range(len(score)-i-1):
+            if score[j][3] > score[j+1][3]: # La réponse j est fausse
+                score[j],score[j+1] = score[j+1],score[j] # On echange les places
+    
 
 def affiche_score(score):
     """
     Affiche le score du joueur à la fin de sa partie
     Le score doit être formaté : [[valeur donnée, réponse attendue, réponse du joueur, succès],...]
     """
+    tri(score)
     for i in range(len(score)):
         if score[i][3] == 0: # La distance entre les chaînes de caractères est nulle
             print(c.CGREEN + score[i][0]+ " -> "+ score[i][1]+c.CBOLD+" ✔")
