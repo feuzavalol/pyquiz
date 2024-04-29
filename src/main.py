@@ -13,9 +13,22 @@ import os
 
 seed = round(time.time())
 
-path = sys.argv[1]
-nombre_de_cartes = int(sys.argv[2])
-langage = sys.argv[3]
+if len(sys.argv) <= 1:
+    path = str(input("Quel fichier voulez vous utiliser : "))
+    nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
+    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
+elif len(sys.argv) <= 2:
+    path = sys.argv[1]
+    nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
+    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
+elif len(sys.argv) <= 3:
+    path = sys.argv[1]
+    nombre_de_cartes = sys.argv[2]
+    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
+else:
+    path = sys.argv[1]
+    nombre_de_cartes = int(sys.argv[2])
+    langage = sys.argv[3]
 rd.seed(seed)
 
 def affiche(couple,i):
