@@ -98,8 +98,8 @@ def update(path_everything:str,path_other:str):
     path_other : file name containing all the words you want to add
     The use of this function is strictly restricted to update the 'everything' file
     """
-    if path_everything[:14] != "everything.csv":
-        raise 
+    if path_everything[len(path_everything) - 14:] != "everything.csv":
+        assert False
     
     other_cards = convert_csv(path_other,1)
     everything_cards = convert_csv(path_everything,1)
@@ -110,7 +110,6 @@ def update(path_everything:str,path_other:str):
         else:
             everything_cards.append(item)
     fill_csv(path_everything,everything_cards)
-    print(len(everything_cards))
 
 # # Example usage of Damerau Levenshtein
 # s1 = "kitten"
