@@ -50,7 +50,7 @@ def normalize(string:str):
     """
     Normalise la chaîne de caractères en entrée
     """
-    return "".join(letter.lower() for letter in string if letter.isalnum())
+    return "".join(sorted(letter.lower() for letter in string if letter.isalnum()))
 
 def compare(str1,str2):
     """
@@ -126,7 +126,7 @@ def test(cartes:list,langage:str):
         answer = cartes[sigma[i]][1-def_first]
         user_output = affiche(cartes[sigma[i]],def_first)
         score.append([given,answer,user_output,compare(answer,user_output)])
-    largeur =os.get_terminal_size().columns 
+    largeur = os.get_terminal_size().columns 
     print("\n"+int(largeur*0.15)*" "+int(largeur*0.7) * "="+"\n")
     affiche_score(score)
     
