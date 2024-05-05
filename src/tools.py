@@ -111,6 +111,10 @@ def update(path_everything:str,path_other:str):
             everything_cards.append(item)
     fill_csv(path_everything,everything_cards)
 
+# # Use when update is needed for the everything file
+# update("vocabulaire/everything.csv","vocabulaire/poetic.csv")
+# update("vocabulaire/everything.csv","vocabulaire/general.csv")
+
 # # Example usage of Damerau Levenshtein
 # s1 = "kitten"
 # s2 = "sitting"

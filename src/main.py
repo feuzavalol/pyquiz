@@ -50,15 +50,45 @@ def normalize(string:str):
     """
     Normalise la chaîne de caractères en entrée
     """
-    return "".join(sorted(letter.lower() for letter in string if letter.isalnum()))
+    return "".join(letter.lower() for letter in string if letter.isalnum())
+
+def extended_normalize(l:list):
+    """
+    Normalise la liste de chaînes de caractères en entrée
+    """
+    return [normalize(word) for word in l]
+
+def get_closest(s:str,l:list):
+    """
+    Renvoie la distance au mot le plus proche de s présent dans la liste l
+    et l'indice de ce mot dans la liste
+    """
+    if l == []:
+        return -1,tools.damerau_levenshtein_distance(s,"") # Il n'y a plus de mots pour effectuer la comparaison
+    indice = -1
+    distance = 100000 # Valeur arbitrairement grande, un mot ne faisant pas 100000 caractères de long
+    for i in range(len(l)):
+        d = tools.damerau_levenshtein_distance(l[i],s)
+        if d < distance:
+            distance = d
+            indice = i
+    return (indice,distance)
 
 def compare(str1,str2):
     """
-    Compare deux chaînes de caractères et renvoie vrai si elles sont égales
+    Compare deux chaînes de caractères et renvoie la distance entre ces chaînes
     """
-    s1 = normalize(str1)
-    s2 = normalize(str2)
-    return tools.damerau_levenshtein_distance(s1,s2)
+    answer = extended_normalize(str1.split())
+    user = extended_normalize(str2.split())
+    total_distance = 0
+    for correct_word in answer:
+        indice, distance = get_closest(correct_word,user)
+        if distance <= 2 and user != []: # Le mot correct le plus proche est le bon, à deux approximation près
+            user.pop(indice) # On l'enlève de la liste
+            total_distance += distance
+        else: # Le mot n'a pas été trouvé dans la liste
+            total_distance += distance 
+    return total_distance
 
 def format(mat):
     """
