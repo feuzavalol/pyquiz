@@ -41,7 +41,10 @@ def format(mat):
     """
     res = []
     for i in range(len(mat)):
-        res.append([mat[i][0].replace(";",","),mat[i][1].replace(";",",")]) 
+        temp = [mat[i][0].replace(";",","),mat[i][1].replace(";",",")]
+        if len(mat[i]) == 3: # Impossible (pour l'instant) que les cartes soient plus grandes
+            temp.append(mat[i][2])
+        res.append(temp) 
     return res
 
 def score_final(score):
@@ -66,7 +69,6 @@ def tri(score):
         for j in range(len(score)-i-1):
             if score[j][3] > score[j+1][3]: # La réponse j est fausse
                 score[j],score[j+1] = score[j+1],score[j] # On echange les places
-    
 
 def affiche_score(score):
     """
@@ -96,10 +98,11 @@ def test(cartes:list,langage:str):
     n = min(nombre_de_cartes,len(cartes))
     score = []
     sigma = tools.permutation(len(cartes))
+    cartes = tools.get_list(sigma,cartes)
     for i in range(n):
-        given = cartes[sigma[i]][def_first]
-        answer = cartes[sigma[i]][1-def_first]
-        user_output = affiche(cartes[sigma[i]],def_first)
+        given = cartes[i][def_first]
+        answer = cartes[i][1-def_first]
+        user_output = affiche(cartes[i],def_first)
         score.append([given,answer,user_output,tools.compare(answer,user_output)])
     largeur = os.get_terminal_size().columns 
     print("\n"+int(largeur*0.15)*" "+int(largeur*0.7) * "="+"\n")

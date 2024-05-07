@@ -87,7 +87,20 @@ def fill_csv(path:str,matrix:list):
         for i in range(len(matrix)):
             writer.writerow(matrix[i])
         # print("le nombre de mots est : "+str(len(matrix)))
-        
+
+def get_list(sigma:list,cartes:list):
+    """
+    Renvoie une liste triée d'abord selon l'ordre défini par la permutation sigma puis par les scores de chaque mot
+    sigma : permutation de [|0,n-1|]
+    cartes : n cartes
+    """
+    nouvelles_cartes = []
+    for i in range(len(cartes)):
+        nouvelles_cartes.append(cartes[sigma[i]])
+    print(nouvelles_cartes)
+    nouvelles_cartes.sort(key = lambda l : l[2])
+    return nouvelles_cartes
+
 def update(path_everything:str,path_other:str):
     """
     Updates the file 'path_everything' with the words from 'path_other'
