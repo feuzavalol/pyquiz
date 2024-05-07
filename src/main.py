@@ -5,7 +5,6 @@ Il faut donc donner en argument le fichier de cartes et le nombre de cartes souh
 """
 
 import random as rd
-import sys
 import time 
 import colors as c
 import tools
@@ -13,22 +12,12 @@ import os
 
 seed = round(time.time())
 
-if len(sys.argv) <= 1:
-    path = str(input("Quel fichier voulez vous utiliser : "))
-    nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
-    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
-elif len(sys.argv) <= 2:
-    path = sys.argv[1]
-    nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
-    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
-elif len(sys.argv) <= 3:
-    path = sys.argv[1]
-    nombre_de_cartes = sys.argv[2]
-    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
-else:
-    path = sys.argv[1]
-    nombre_de_cartes = int(sys.argv[2])
-    langage = sys.argv[3]
+path = str(input("Quel fichier voulez vous utiliser : "))
+nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
+langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
+# Booléen permettant de stocker ou non les réponses de l'utilisateur pour proposer davantage les mots qu'il ne connait pas et moins ceux qu'il connait
+save = str(input("Voulez vous que votre tentative et votre score soient sauvegardés (o/n): ")) == "o"
+
 rd.seed(seed)
 
 def affiche(couple,i):
@@ -46,57 +35,13 @@ def affiche(couple,i):
     reponse = str(input("-> "))
     return reponse
 
-def normalize(string:str):
-    """
-    Normalise la chaîne de caractères en entrée
-    """
-    return "".join(letter.lower() for letter in string if letter.isalnum())
-
-def extended_normalize(l:list):
-    """
-    Normalise la liste de chaînes de caractères en entrée
-    """
-    return [normalize(word) for word in l]
-
-def get_closest(s:str,l:list):
-    """
-    Renvoie la distance au mot le plus proche de s présent dans la liste l
-    et l'indice de ce mot dans la liste
-    """
-    if l == []:
-        return -1,tools.damerau_levenshtein_distance(s,"") # Il n'y a plus de mots pour effectuer la comparaison
-    indice = -1
-    distance = 100000 # Valeur arbitrairement grande, un mot ne faisant pas 100000 caractères de long
-    for i in range(len(l)):
-        d = tools.damerau_levenshtein_distance(l[i],s)
-        if d < distance:
-            distance = d
-            indice = i
-    return (indice,distance)
-
-def compare(str1,str2):
-    """
-    Compare deux chaînes de caractères et renvoie la distance entre ces chaînes
-    """
-    answer = extended_normalize(str1.split())
-    user = extended_normalize(str2.split())
-    total_distance = 0
-    for correct_word in answer:
-        indice, distance = get_closest(correct_word,user)
-        if distance <= 2 and user != []: # Le mot correct le plus proche est le bon, à deux approximation près
-            user.pop(indice) # On l'enlève de la liste
-            total_distance += distance
-        else: # Le mot n'a pas été trouvé dans la liste
-            total_distance += distance 
-    return total_distance
-
 def format(mat):
     """
-    La matrice obtenue du CSV est moche, cette fonction corrige ce défaut
+    La matrice obtenue du CSV est moche à cause du format CSV, cette fonction corrige ce défaut
     """
     res = []
     for i in range(len(mat)):
-        res.append([mat[i][0][0].replace(";",","),mat[i][0][1].replace(";",",")]) 
+        res.append([mat[i][0].replace(";",","),mat[i][1].replace(";",",")]) 
     return res
 
 def score_final(score):
@@ -126,7 +71,7 @@ def tri(score):
 def affiche_score(score):
     """
     Affiche le score du joueur à la fin de sa partie
-    Le score doit être formaté : [[valeur donnée, réponse attendue, réponse du joueur, succès],...]
+    Le score doit être formaté : [[question posée, réponse attendue, réponse du joueur, score],...]
     """
     tri(score)
     for i in range(len(score)):
@@ -155,13 +100,14 @@ def test(cartes:list,langage:str):
         given = cartes[sigma[i]][def_first]
         answer = cartes[sigma[i]][1-def_first]
         user_output = affiche(cartes[sigma[i]],def_first)
-        score.append([given,answer,user_output,compare(answer,user_output)])
+        score.append([given,answer,user_output,tools.compare(answer,user_output)])
     largeur = os.get_terminal_size().columns 
     print("\n"+int(largeur*0.15)*" "+int(largeur*0.7) * "="+"\n")
     affiche_score(score)
+    if save:
+        tools.save_score(path,score)
     
-
 print("\n")
-mat = format(tools.convert_csv(path,1))
+mat = format(tools.convert_csv(path))
 test(mat,langage)
 
