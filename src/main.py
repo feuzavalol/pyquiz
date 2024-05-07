@@ -112,5 +112,10 @@ def test(cartes:list,langage:str):
     
 print("\n")
 mat = format(tools.convert_csv(path))
+
+# Solution temporaire au fait que si les scores sont retirés, comme il en ai donné la possibilité, le programme plante
+if len(mat[0]) <= 2:
+    tools.reset(path)
+    mat = format(tools.convert_csv(path))
 test(mat,langage)
 
