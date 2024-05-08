@@ -96,6 +96,8 @@ def get_list(sigma:list,cartes:list):
     """
     nouvelles_cartes = []
     for i in range(len(cartes)):
+        # A chaque entraînement, toutes les cartes voient leur score baisser 
+        cartes[sigma[i]][2] -= math.floor(len(cartes)/np.sqrt(10)) 
         nouvelles_cartes.append(cartes[sigma[i]])
     print(nouvelles_cartes)
     nouvelles_cartes.sort(key = lambda l : l[2])
