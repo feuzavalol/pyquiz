@@ -96,13 +96,17 @@ def get_list(sigma:list,cartes:list):
     """
     nouvelles_cartes = []
     for i in range(len(cartes)):
-        # A chaque entraînement, toutes les cartes voient leur score baisser 
-        cartes[sigma[i]][2] -= math.floor(len(cartes)/np.sqrt(10)) 
         nouvelles_cartes.append(cartes[sigma[i]])
-    print(nouvelles_cartes)
     nouvelles_cartes.sort(key = lambda l : l[2])
     return nouvelles_cartes
 
+def decrease(path:str):
+    cartes = convert_csv(path)
+    for i in range(len(cartes)):
+        # A chaque entraînement, toutes les cartes voient leur score baisser 
+        cartes[i][2] = str(max(0,int(cartes[i][2]) - math.floor(len(cartes)/7)))
+    fill_csv(path,cartes)
+    
 def update(path_everything:str,path_other:str):
     """
     Updates the file 'path_everything' with the words from 'path_other'
