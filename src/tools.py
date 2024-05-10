@@ -97,6 +97,10 @@ def get_list(sigma:list,cartes:list):
     nouvelles_cartes = []
     for i in range(len(cartes)):
         nouvelles_cartes.append(cartes[sigma[i]])
+        if len(cartes[sigma[i]]) <= 2 or len(cartes[sigma[i]]) > 3:
+            # Permet de repérer les mots mal formatés
+            print(cartes[sigma[i]])
+            break
     nouvelles_cartes.sort(key = lambda l : l[2])
     return nouvelles_cartes
 
