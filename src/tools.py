@@ -122,6 +122,14 @@ def update(path_everything:str,path_other:str):
         assert False
     
     other_cards = convert_csv(path_other)
+    nouvelles_cartes = []
+    for item in other_cards:
+        if len(item) <= 2:
+            item.append("0")
+        else:
+            item[2] = "0"
+        nouvelles_cartes.append(item)
+    other_cards = nouvelles_cartes # to ensure the reset of cards in the everything file and add protection regarding duplicates
     everything_cards = convert_csv(path_everything)
     for item in other_cards:
         print(item)
