@@ -9,14 +9,26 @@ import time
 import colors as c
 import tools
 import os
+import sys
 
 seed = round(time.time())
 
-path = str(input("Quel fichier voulez vous utiliser : "))
-nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
-langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
-# Booléen permettant de stocker ou non les réponses de l'utilisateur pour proposer davantage les mots qu'il ne connait pas et moins ceux qu'il connait
-save = str(input("Voulez vous que votre tentative et votre score soient sauvegardés (o/n): ")) == "o"
+if len(sys.argv) >= 2:
+    path = sys.argv[1]
+else:
+    path = str(input("Quel fichier voulez vous utiliser : "))
+if len(sys.argv) >= 3:
+    nombre_de_cartes = int(sys.argv[2])
+else:
+    nombre_de_cartes = int(input("Quel nombre de cartes voulez vous traiter : "))
+if len(sys.argv) >= 4:
+    langage = sys.argv[3]
+else:
+    langage = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
+if len(sys.argv) >= 5:
+    save = sys.argv[4] == "o"
+else:
+    save = str(input("Voulez vous que votre tentative et votre score soient sauvegardés (o/n): ")) == "o"
 
 rd.seed(seed)
 
