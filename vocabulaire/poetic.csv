@@ -1,10 +1,10 @@
-une fiole,a vial,0
+une fiole,a vial,72
 un domaine; un royaume,a realm,0
 baigner (de lumiere),to bath,0
 hypnotisant; captivant; fascinant,mesmerizing,0
 lie inextricablement,tightly linked; bound,0
 entremeles; entrelaces,intertwined,0
-avoir de la rancune a l'egard de,to bear a grudge against,0
+avoir de la rancune a l'egard de,to bear a grudge against,72
 indulgent,lenient,0
 d'une part;... d'autre part,on the one hand; on the other hand,0
 ennuyeux; penible; fastidieux,tedious,0
@@ -19,7 +19,7 @@ faire une classification discrete (employee surtout dans le cadre de formes viva
 fletri,withered,0
 un rebut,a scrap; a rubbish,0
 elle respire l'intelligence,she exudes; radiates cleverness,0
-raffine,sophisticated; fancy,0
+raffine,sophisticated; fancy,36
 indolent,indolent,0
 mal lunee,ill-tempered; moody,0
 gaze,gauze; woven,0
@@ -39,8 +39,8 @@ mitiger; attenuer,to mitigate,0
 exhaustif,comprehensive,0
 envisager,to contemplate,0
 compatissant,sympathetic; compassionnate,0
-elegant,smart,0
-menacer; oppresser,to loom,0
+elegant,smart,72
+menacer; oppresser,to loom,72
 flagrant,blatant,0
 tromper,to mislead; to deceive,0
 embourbe,muddied,0
@@ -50,10 +50,10 @@ s'efforcer,to strive,0
 anxiete; peur,angst,0
 diffamer,to slander,0
 epuiser,to exhaust,0
-persister; s'attarder; s'eterniser,to linger,0
+persister; s'attarder; s'eterniser,to linger,72
 se debarasser,to shed,0
 verser une larme,to shed a tear,0
-mettre en lumiere,to shed light on,0
+mettre en lumiere,to shed light on,72
 j'en veux a qqn pour quelque chose,I resent someone for +ing,0
 engagement,commitment,0
 errer,to wander,0
@@ -62,7 +62,7 @@ dramatique,tragic,0
 impressionnant,dramatic,0
 soyez courageux dans les endroits sombres car nous sommes la lumiere de l'espoir,be brave in the dark places; for we are the light of hope,0
 fatigue(e),drained; sluggish; ragged,0
-assourdissant,deafening,0
+assourdissant,deafening,72
 effrayer,to scare; to frighten,0
 eviter,to avoid; to shun,0
 se rendre,to surrender; to yield,0
@@ -75,7 +75,7 @@ enjoue; ravi,delighted,0
 accorder; octroyer,to bestow,0
 avide; desireux,eager,0
 desirer; languir; aspirer,to yearn; to long for,0
-etancher; eteindre,to quench,0
+etancher; eteindre,to quench,72
 insurrection; revolte; soulevement,uprising,0
 soumettre,to subdue,0
 apparemment,apparently; seemingly,0
@@ -92,3 +92,11 @@ la chaleur (neutre),the heat,0
 plaisanter,to banter,0
 rechercher,to seek,0
 faire l'etalage,to flaunt,0
+desempare; perdu,clueless,0
+inconscient; insouciant,oblivious,0
+detrempe,soaked to the bones,0
+mefiance,mistrust,0
+presage,harbinger,0
+repandu; frequent,prevalent,0
+cafardeux; sombre,gloomy,0
+doublons,duplicates,0
