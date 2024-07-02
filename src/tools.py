@@ -117,11 +117,14 @@ def update(path_everything:str,path_other:str):
     path_everything : file name containing all the words
     path_other : file name containing all the words you want to add
     The use of this function is strictly restricted to update the 'everything' file
+    Make sure the everything file is reset before use (as it will create duplicates otherwise)
     """
     if path_everything[len(path_everything) - 14:] != "everything.csv":
         assert False
     
     other_cards = convert_csv(path_other)
+    # to ensure the reset of cards in the everything file and add protection regarding duplicates
+    # ajoute de la protection afin d'éviter les doublons
     nouvelles_cartes = []
     for item in other_cards:
         if len(item) <= 2:
@@ -129,7 +132,7 @@ def update(path_everything:str,path_other:str):
         else:
             item[2] = "0"
         nouvelles_cartes.append(item)
-    other_cards = nouvelles_cartes # to ensure the reset of cards in the everything file and add protection regarding duplicates
+    other_cards = nouvelles_cartes 
     everything_cards = convert_csv(path_everything)
     for item in other_cards:
         print(item)
