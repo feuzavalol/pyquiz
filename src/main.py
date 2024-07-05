@@ -32,7 +32,7 @@ else:
 
 rd.seed(seed)
 
-def affiche(couple,i):
+def fetch(couple,i):
     """
     Affiche joliment la définition et attend une réponse de l'utilisateur
     couple : [clef,valeur]
@@ -114,7 +114,7 @@ def test(cartes:list,langage:str):
     for i in range(n):
         given = cartes[i][def_first]
         answer = cartes[i][1-def_first]
-        user_output = affiche(cartes[i],def_first)
+        user_output = fetch(cartes[i],def_first)
         score.append([given,answer,user_output,tools.compare(answer,user_output)])
     largeur = os.get_terminal_size().columns 
     print("\n"+int(largeur*0.15)*" "+int(largeur*0.7) * "="+"\n")
@@ -125,9 +125,8 @@ def test(cartes:list,langage:str):
 print("\n")
 mat = format(tools.convert_csv(path))
 
-# Solution temporaire au fait que si les scores sont retirés, comme il en ai donné la possibilité, le programme plante
 if len(mat[0]) <= 2:
-    tools.reset(path)
+    tools.reset(path) # Used to ensure good reading of the CSV file 
     mat = format(tools.convert_csv(path))
 test(mat,langage)
 
