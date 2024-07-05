@@ -123,6 +123,7 @@ def test(cartes:list,langage:str):
         tools.save_score(path,score)
     
 print("\n")
+tools.decrease(path) # Already solved words will come back
 mat = format(tools.convert_csv(path))
 
 if len(mat[0]) <= 2:
