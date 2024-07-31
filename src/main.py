@@ -126,7 +126,7 @@ print("\n")
 tools.decrease(path) # Already solved words will come back
 mat = format(tools.convert_csv(path))
 
-if len(mat[0]) <= 2:
+if len(mat[-1]) <= 2:
     tools.reset(path) # Used to ensure good reading of the CSV file 
     mat = format(tools.convert_csv(path))
 test(mat,langage)
