@@ -18,7 +18,7 @@ Etape 2 - Utilisation : \
 Etape 3 - Test : \
     + Durant le test, il suffit d'écrire votre réponse, et d'appuyer sur "entrée" pour la valider. Il n'y a pas de retour en arrière possible et vous pouvez passer une question en appuyant simplement sur "entrée"\
 \
-(1) : Si naviguer sur l'arbre des dossiers depuis un terminal vous est méconnu, regardez [cette vidéo](https://www.youtube.com/watch?v=RWtUyzpBlHY)\
+(1) : Si naviguer sur l'arbre des dossiers depuis un terminal vous est méconnu, regardez [cette vidéo](https://www.youtube.com/watch?v=RWtUyzpBlHY)
 
 ### ENGLISH ###
 
