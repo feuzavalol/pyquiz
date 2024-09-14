@@ -19,22 +19,25 @@ Etape 3 - Test : \
     + Durant le test, il suffit d'écrire votre réponse, et d'appuyer sur "entrée" pour la valider. Il n'y a pas de retour en arrière possible et vous pouvez passer une question en appuyant simplement sur "entrée"\
 \
 (1) : Si naviguer sur l'arbre des dossiers depuis un terminal vous est méconnu, regardez [cette vidéo](https://www.youtube.com/watch?v=RWtUyzpBlHY)\
-\
+
 ### ENGLISH ###
 
 The aim of this project is to provide a free version of Quizlet that does not require a connection for specific vocabulary training. \
 The main aim is to enable you to practise your own vocabulary as often as you like.\
 \
 To use this project : \
+\
 Step 1 - Download : \
     - Download the compressed files, i.e. the .zip (the files in the vocabulary folder are there as examples only)\
     - Unzip the folder (right-click, extract all)\
+\
 Step 2 - Use : \
     In a terminal :\
     - Go to the quiz folder (1)\
     - Type ‘py src/main.py\
     - Then ‘vocabulary/your_vocabulary_file_name.csv’. \
     - Then answer the questions asked (eng corresponds to the language studied)\
+\
 Step 3 - Test: \
     During the test, simply write your answer, and press ‘enter’ to validate it. There is no going back, and you can skip a question by simply pressing ‘enter’.\
 \
