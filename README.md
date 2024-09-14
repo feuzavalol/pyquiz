@@ -1,7 +1,7 @@
 ### FRANCAIS ###
 
-Ce projet vise à donner une version gratuite et ne nécessitant pas de connexion à Quizlet pour l'utilisation spécifique d'apprentissage de vocabulaire.\
-Le but principal est donc de pouvoir s'entraîner sur du vocabulaire propre aussi souvent que voulu.\
+Ce projet est une alternative gratuite et sans connexion à Quizlet pour l'utilisation spécifique d'apprentissage de vocabulaire.\
+Le but principal est donc de pouvoir s'entraîner sur du vocabulaire aussi souvent que voulu.\
 \
 Pour utiliser ce projet : \
 Etape 1 - Téléchargement :\
@@ -9,7 +9,7 @@ Etape 1 - Téléchargement :\
     + Déziper le dossier (en faisant clic-droit, extraire tout)\
 \
 Etape 2 - Utilisation : \
-    Dans un terminal :\
+    Dans un terminal/invite de commandes :\
     + Allez dans le dossier quiz (1)\
     + Tapez "py src/main.py"\
     + Puis "vocabulaire/le_nom_de_votre_fichier_de_vocabulaire.csv" \
@@ -22,17 +22,18 @@ Etape 3 - Test : \
 
 ### ENGLISH ###
 
-The aim of this project is to provide a free version of Quizlet that does not require a connection for specific vocabulary training. \
-The main aim is to enable you to practise your own vocabulary as often as you like.\
+This project is a free, connection-free alternative to Quizlet for the specific use of vocabulary training.
+The main aim is to be able to practise vocabulary as often as you like.
 \
 To use this project : \
+Step 1 - Download :\
+    + Download the compressed files, i.e. the .zip files (the files in the vocabulary folder are there as examples only).
+    + Unzip the folder (right-click, extract all).
 \
-Step 1 - Download : \
-    - Download the compressed files, i.e. the .zip (the files in the vocabulary folder are there as examples only)\
-    - Unzip the folder (right-click, extract all)\
-\
-Step 2 - Use : \
-    In a terminal :\
+Step 2 - Using : \
+    In a terminal/command prompt :\
+
+Translated with DeepL.com (free version)
     - Go to the quiz folder (1)\
     - Type ‘py src/main.py\
     - Then ‘vocabulary/your_vocabulary_file_name.csv’. \
