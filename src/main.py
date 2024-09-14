@@ -30,6 +30,9 @@ if len(sys.argv) >= 5:
 else:
     save = str(input("Voulez vous que votre tentative et votre score soient sauvegardés (o/n): ")) == "o"
 
+if path[-4:] != ".csv": # Ajout de l'extension du fichier si inexistante
+    path = path + ".csv"
+
 rd.seed(seed)
 
 def fetch(couple,i):
