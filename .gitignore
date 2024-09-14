@@ -1,5 +1,6 @@
 **/.DS_Store
 
 **/__pycache__
-README.md
+.md
+!README.md
 test/
