@@ -1,24 +1,22 @@
 ### FRANCAIS ###
 
-Ce projet vise à donner une version gratuite et ne nécessitant pas de connexion à Quizlet pour l'utilisation spécifique d'apprentissage de vocabulaire. \\*
-Le but principal est donc de pouvoir s'entraîner sur du vocabulaire propre aussi souvent que voulu.\\*
+Ce projet vise à donner une version gratuite et ne nécessitant pas de connexion à Quizlet pour l'utilisation spécifique d'apprentissage de vocabulaire.
+Le but principal est donc de pouvoir s'entraîner sur du vocabulaire propre aussi souvent que voulu.
 
-Pour utiliser ce projet :\\* 
-Etape 1 - Téléchargement :\\*
-\begin{outline}
-    \1[-] Télécharger les fichiers compressés, c'est à dire le .zip (les fichiers du dossier vocabulaire ne sont là qu'à titre d'exemples)
-    \1[-] Déziper le dossier (en faisant clic-droit, extraire tout)
-\end{outline}
+Pour utiliser ce projet : 
+Etape 1 - Téléchargement :
+    + Télécharger les fichiers compressés, c'est à dire le .zip (les fichiers du dossier vocabulaire ne sont là qu'à titre d'exemples)
+    + Déziper le dossier (en faisant clic-droit, extraire tout)
+
 Etape 2 - Utilisation : 
-\begin{outline}
-    Dans un terminal :\\*
-    \1[-] Allez dans le dossier quiz (1)
-    \1[-] Tapez "py src/main.py"
-    \1[-] Puis "vocabulaire/le_nom_de_votre_fichier_de_vocabulaire.csv" 
-    \1[-] Puis répondez aux questions posées (eng correspond à la langue étudiée)
-\end{outline}
+    Dans un terminal :
+    + Allez dans le dossier quiz (1)
+    + Tapez "py src/main.py"
+    + Puis "vocabulaire/le_nom_de_votre_fichier_de_vocabulaire.csv" 
+    + Puis répondez aux questions posées (eng correspond à la langue étudiée)
+
 Etape 3 - Test : 
-    Durant le test, il suffit d'écrire votre réponse, et d'appuyer sur "entrée" pour la valider. Il n'y a pas de retour en arrière possible et vous pouvez passer une question en appuyant simplement sur "entrée"
+    + Durant le test, il suffit d'écrire votre réponse, et d'appuyer sur "entrée" pour la valider. Il n'y a pas de retour en arrière possible et vous pouvez passer une question en appuyant simplement sur "entrée"
 
 
 (1) : Si naviguer sur l'arbre des dossiers depuis un terminal vous est méconnu, regardez [cette vidéo](https://www.youtube.com/watch?v=RWtUyzpBlHY)
