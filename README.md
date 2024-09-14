@@ -1,7 +1,7 @@
 ### FRANCAIS ###
 
-Ce projet vise à donner une version gratuite et ne nécessitant pas de connexion à Quizlet pour l'utilisation spécifique d'apprentissage de vocabulaire. 
-Le but principal est donc de pouvoir s'entraîner sur du vocabulaire propre aussi souvent que voulu.
+Ce projet vise à donner une version gratuite et ne nécessitant pas de connexion à Quizlet pour l'utilisation spécifique d'apprentissage de vocabulaire. \\*
+Le but principal est donc de pouvoir s'entraîner sur du vocabulaire propre aussi souvent que voulu.\\*
 
 Pour utiliser ce projet : 
 Etape 1 - Téléchargement : 
