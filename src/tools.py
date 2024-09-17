@@ -6,8 +6,8 @@ import math
 
 def damerau_levenshtein_distance(s1, s2):
     """
-    Renvoies la distance de Damerau-Levenshtein entre deux chaînes de caractères
-    Cela permet de comparer deux chaînes de caractères plus facilement
+    Returns the Damerau-Levenshtein distance between two strings
+    This makes it easier to compare two strings
     """
     # Initialize a matrix to store the distances
     len_s1 = len(s1)
@@ -49,21 +49,22 @@ def convert_csv(path:str):
         file.close()
     return result
 
-def extract_cards(file_path:str):
-    """
-    Return a matrix containing all the content of file_path in JSON
-    """
-    file = open(file_path,encoding = 'UTF-8')
-    cards = json.load(file)
-    cartes = []
-    for item in (cards['valeurs']):
-        cartes.append([item['francais'],item["anglais"]])
-    file.close()
-    return cartes
+# def extract_cards(file_path:str):
+#     """
+#     Return a matrix containing all the content of file_path in JSON
+#     NOT USEFUL FOR THIS PROJECT YET
+#     """
+#     file = open(file_path,encoding = 'UTF-8')
+#     cards = json.load(file)
+#     cards = []
+#     for item in (cards['valeurs']):
+#         cards.append([item['francais'],item["anglais"]])
+#     file.close()
+#     return cards
 
 def permutation(n:int):
     """
-    Renvoie une permutation de l'ensemble [|0,n-1|] en O(n)
+    Returns a permutation of the set [|0,n-1|] in O(n)
     """
     if n < 1:
         return []
@@ -86,30 +87,34 @@ def fill_csv(path:str,matrix:list):
         writer = csv.writer(csvfile)
         for i in range(len(matrix)):
             writer.writerow(matrix[i])
-        # print("le nombre de mots est : "+str(len(matrix)))
 
-def get_list(sigma:list,cartes:list):
+def get_list(sigma:list,cards:list):
     """
-    Renvoie une liste triée d'abord selon l'ordre défini par la permutation sigma puis par les scores de chaque mot
-    sigma : permutation de [|0,n-1|]
-    cartes : n cartes
+    Returns a list sorted first according to the order defined by the sigma permutation and then by the scores of each word
+    sigma : permutation of [|0,n-1|]
+    cards : n cards
     """
-    nouvelles_cartes = []
-    for i in range(len(cartes)):
-        nouvelles_cartes.append(cartes[sigma[i]])
-        if len(cartes[sigma[i]]) <= 2 or len(cartes[sigma[i]]) > 3:
-            # Permet de repérer les mots mal formatés
-            print(cartes[sigma[i]])
-            break
-    nouvelles_cartes.sort(key = lambda l : l[2])
-    return nouvelles_cartes
+    new_cards = []
+    for i in range(len(cards)):
+        new_cards.append(cards[sigma[i]])
+    new_cards.sort(key = lambda l : l[2])
+    return new_cards
 
-def decrease(path:str):
-    cartes = convert_csv(path)
-    for i in range(len(cartes)):
-        # A chaque entraînement, toutes les cartes voient leur score baisser 
-        cartes[i][2] = str(max(0,int(cartes[i][2]) - math.floor(len(cartes)/7)))
-    fill_csv(path,cartes)
+def routine(path:str):
+    """
+    Decreases the card score each time the program is used
+    Ensures greater score security by adding a default score of 0 while checking that each word has its translation
+    """
+    cards = convert_csv(path)
+    for i in range(len(cards)):
+        if len(cards[i]) == 2: 
+            cards[i].append('0')
+            cards[i][2] = str(max(0,int(cards[i][2]) - math.floor(len(cards)/7)))
+        elif len(cards[i]) < 2:
+            print("Il manque un mot à la ligne "+str(i))
+        else:
+            cards[i][2] = str(max(0,int(cards[i][2]) - math.floor(len(cards)/7)))
+    fill_csv(path,cards)
     
 def update(path_everything:str,path_other:str):
     """
@@ -125,14 +130,14 @@ def update(path_everything:str,path_other:str):
     other_cards = convert_csv(path_other)
     # to ensure the reset of cards in the everything file and add protection regarding duplicates
     # ajoute de la protection afin d'éviter les doublons
-    nouvelles_cartes = []
+    new_cards = []
     for item in other_cards:
         if len(item) <= 2:
             item.append("0")
         else:
             item[2] = "0"
-        nouvelles_cartes.append(item)
-    other_cards = nouvelles_cartes 
+        new_cards.append(item)
+    other_cards = new_cards 
     everything_cards = convert_csv(path_everything)
     for item in other_cards:
         print(item)
@@ -145,92 +150,92 @@ def update(path_everything:str,path_other:str):
 
 def reset(path:str):
     """
-    Reset le score des mots du fichier path
+    Reset the word score of the path file
     """
-    cartes = convert_csv(path)
-    nouvelles_cartes = []
-    for item in cartes:
+    cards = convert_csv(path)
+    new_cards = []
+    for item in cards:
         if len(item) <= 2:
             item.append("0")
         else:
             item[2] = "0"
-        nouvelles_cartes.append(item)
-    fill_csv(path,nouvelles_cartes)
+        new_cards.append(item)
+    fill_csv(path,new_cards)
 
 def remove_score(path:str):
     """
-    Retire la dernière colonne du fichier csv sélectionné, permettant de retirer la fonctionnalité de score
+    Removes the last column of the selected csv file, thereby removing the score functionality
     """
-    reset(path) # Permet de ne pas retirer des colonnes utiles du fichier csv malgré un appel de la fonction maladroit
-    cartes = convert_csv(path)
-    nouvelles_cartes = []
-    for item in cartes:
+    reset(path) # Added safety
+    cards = convert_csv(path)
+    new_cards = []
+    for item in cards:
         item.pop()
-        nouvelles_cartes.append(item)
-    fill_csv(path,nouvelles_cartes)
+        new_cards.append(item)
+    fill_csv(path,new_cards)
 
 def normalize(string:str):
     """
-    Normalise la chaîne de caractères en entrée
+    Normalizes the input string
     """
     return "".join(letter.lower() for letter in string if letter.isalnum())
 
 def extended_normalize(l:list):
     """
-    Normalise la liste de chaînes de caractères en entrée
+    Normalise the list of input strings
     """
     return [normalize(word) for word in l]
 
 def get_closest(s:str,l:list):
     """
-    Renvoie la distance au mot le plus proche de s présent dans la liste l
-    et l'indice de ce mot dans la liste
+    Returns the distance to the closest word to 's' in the list 'l'
+    and the index of this word in the list
     """
     if l == []:
-        return -1,damerau_levenshtein_distance(s,"") # Il n'y a plus de mots pour effectuer la comparaison
-    indice = -1
-    distance = 100000 # Valeur arbitrairement grande, un mot ne faisant pas 100000 caractères de long
+        return -1,damerau_levenshtein_distance(s,"") # No more words to do the comparison
+    index = -1
+    distance = 100000 # Arbitrary big number, a word will not be 10000 characters long
     for i in range(len(l)):
         d = damerau_levenshtein_distance(l[i],s)
         if d < distance:
             distance = d
-            indice = i
-    return (indice,distance)
+            index = i
+    return (index,distance)
 
 def compare(str1,str2):
     """
-    Compare deux chaînes de caractères et renvoie la distance entre ces chaînes
+    Compares two character strings and returns the distance between them
     """
     answer = extended_normalize(str1.split())
     user = extended_normalize(str2.split())
     total_distance = 0
     for correct_word in answer:
-        indice, distance = get_closest(correct_word,user)
-        if distance <= 2 and user != []: # Le mot correct le plus proche est le bon, à deux approximation près
-            user.pop(indice) # On l'enlève de la liste
+        index, distance = get_closest(correct_word,user)
+        if distance <= 2 and user != []: # The nearest correct word is the correct one, to within two approximations
+            user.pop(index) # Remove it from the list
             total_distance += distance
-        else: # Le mot n'a pas été trouvé dans la liste
+        else: # The word was not found in the list
             total_distance += distance 
     return total_distance
 
 def save_score(path:str,score:list):
     """
-    Permet de sauvegarder le score de l'utilisateur
+    Saves the user's score
     """
-    cartes = convert_csv(path)
-    nouvelles_cartes = []
-    default_score = len(cartes)/np.sqrt(2)
-    for item in cartes:
-        for reponse in score:
-            if compare(item[0],reponse[0]) == 0 or compare(item[0],reponse[1]) == 0: 
-                # Update de la carte
-                if reponse[3] <= 1:
-                    item[2] = math.floor(default_score*(1-(reponse[3])/2))
-                    # Le joueur a eu bon, ou presque, la carte est plus ou moins ecartée de la pool
-                elif reponse[3] > 1:
-                    item[2] = 0 # Le joueur s'est trompé, la carte revient dans la pool
-        nouvelles_cartes.append(item)
-    fill_csv(path,nouvelles_cartes)
+    cards = convert_csv(path)
+    new_cards = []
+    default_score = len(cards)/np.sqrt(2)
+    for item in cards:
+        for answer in score:
+            if compare(item[0],answer[0]) == 0 or compare(item[0],answer[1]) == 0: 
+                # Card update
+                if answer[3] <= 1:
+                    item[2] = math.floor(default_score*(1-(answer[3])/2))
+                    # The player was - almost - right, the card is removed from the pool
+                elif answer[3] > 1:
+                    item[2] = 0 # the player has made a mistake, the card is back in the pool
+        new_cards.append(item)
+    fill_csv(path,new_cards)
 
 # # Use when you want a whole reset on your scores 
 # reset("vocabulaire/poetic.csv")
