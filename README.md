@@ -5,7 +5,8 @@ Le but principal est donc de pouvoir s'entraîner sur du vocabulaire aussi souve
 \
 Pour utiliser ce projet : \
 Etape 1 - Téléchargement :\
-    - Télécharger les fichiers compressés, c'est à dire le .zip (les fichiers du dossier vocabulaire ne sont là qu'à titre d'exemples)\
+
+    + Télécharger les fichiers compressés, c'est à dire le .zip (les fichiers du dossier vocabulaire ne sont là qu'à titre d'exemples)\
     - Déziper le dossier (en faisant clic-droit, extraire tout)\
 \
 Etape 2 - Utilisation : \
