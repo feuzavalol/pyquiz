@@ -1,8 +1,9 @@
 import csv
-import json
+# import json
 import random as rd
 import numpy as np
 import math
+import pandas as pd
 
 def damerau_levenshtein_distance(s1, s2):
     """
@@ -35,19 +36,24 @@ def damerau_levenshtein_distance(s1, s2):
     # Return the final distance
     return matrix[len_s1][len_s2]
 
-def convert_csv(path:str): 
+def convert_csv(file_path):
     """
     Gives the whole matrix of the csv file
     path : input file
     nbcol : number of columns of the csv file
     """
-    with open(path,'r') as file:
-        csvreader = csv.reader(file)
-        result=[]
-        for row in csvreader:
-            result.append(row)
-        file.close()
+    csvreader = pd.read_csv(file_path,header = None)
+    result = csvreader.values.tolist()
     return result
+
+def fill_csv(path:str,matrix:list):
+    """
+    Overwrite the csv file by writing the matrix 'matrix' in it
+    path : path of file rewritten
+    matrix : data that you want stored
+    """
+    df = pd.DataFrame(matrix)
+    df.to_csv(path,index = False, header = False)
 
 # def extract_cards(file_path:str):
 #     """
@@ -76,17 +82,6 @@ def permutation(n:int):
             permutation.append(i)
             absent[i-1] = False
     return permutation
-
-def fill_csv(path:str,matrix:list):
-    """
-    Overwrite the csv file by writing the matrix 'matrix' in it
-    path : path of file rewritten
-    matrix : data that you want stored
-    """
-    with open(path, 'w',newline = '') as csvfile:
-        writer = csv.writer(csvfile)
-        for i in range(len(matrix)):
-            writer.writerow(matrix[i])
 
 def get_list(sigma:list,cards:list):
     """
