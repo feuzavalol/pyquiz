@@ -28,7 +28,7 @@ The main aim is to be able to practise vocabulary as often as you like.
 To use this project : \
 Step 1 - Download :\
     + Download the compressed files, i.e. the .zip files (the files in the vocabulary folder are there as examples only).\
-    + Unzip the folder (right-click, extract all).
+    + Unzip the folder (right-click, extract all).\
 \
 Step 2 - Using : \
     In a terminal/command prompt :\
