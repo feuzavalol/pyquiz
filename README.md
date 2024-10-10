@@ -33,7 +33,6 @@ Step 1 - Download :\
 Step 2 - Using : \
     In a terminal/command prompt :\
 
-Translated with DeepL.com (free version)
     - Go to the quiz folder (1)\
     - Type ‘py src/main.py\
     - Then ‘vocabulary/your_vocabulary_file_name.csv’. \
