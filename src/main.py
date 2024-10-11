@@ -1,9 +1,3 @@
-"""
-Ce projet a pour but de remplacer Quizlet car pay-to-win
-Il n'y a pour l'instant que le mode TEST qui demande des réponses écrites et propose une correction et un score
-Il faut donc donner en argument le fichier de cards et le nombre de cards souhaité
-"""
-
 import random as rd
 import time 
 import colors as c
@@ -106,8 +100,8 @@ def display_score(score):
     
 def test(cards:list,language:str):
     """
-    def_first = 0 <=> fr donné
-    def_first = 1 <=> en donné
+    def_first = 0 <=> french given
+    def_first = 1 <=> english given
     """
     def_first = 1 - int(language == "fr")
     n = min(number_of_cards,len(cards))

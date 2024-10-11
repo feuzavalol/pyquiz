@@ -1,5 +1,5 @@
 from tools import reset
 
-path = input("Quel fichier voulez-vous reset : ")
+path = input("What file do you want to reset : ")
 reset(path)
-print("Le fichier "+path+" a été reset")
+print("The file "+path+" has been reset")

@@ -141,7 +141,7 @@ def update(path_everything:str,path_other:str):
         else:
             everything_cards.append(item)
     fill_csv(path_everything,everything_cards)
-    print("Le fichier everything a bien été mis à jour")
+    print("The everything file has been updated")
 
 def reset(path:str):
     """
