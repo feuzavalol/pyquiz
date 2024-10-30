@@ -104,11 +104,15 @@ def routine(path:str):
     for i in range(len(cards)):
         if len(cards[i]) == 2: 
             cards[i].append('0')
-            cards[i][2] = str(max(0,int(cards[i][2]) - math.floor(len(cards)/7)))
+            cards[i][2] = str(max(0,int(float(cards[i][2])) - math.floor(len(cards)/7)))
         elif len(cards[i]) < 2:
             print("Il manque un mot à la ligne "+str(i))
+            assert False # the program cannot go on if a word is missing in a file
         else:
-            cards[i][2] = str(max(0,int(cards[i][2]) - math.floor(len(cards)/7)))
+            if np.isnan(cards[i][2]):
+                # ensures that there will be no attempt at converting a NaN into a float
+                cards[i][2] = 0
+            cards[i][2] = str(max(0,int(float(cards[i][2])) - math.floor(len(cards)/7)))
     fill_csv(path,cards)
     
 def update(path_everything:str,path_other:str):
@@ -197,12 +201,28 @@ def get_closest(s:str,l:list):
             index = i
     return (index,distance)
 
+def cut(str):
+    """
+    Returns the string in an array containing the string in pieces delimited by ";" or ","
+    For example : "abcde,fghij;klmno;" becomes ["abcde,","fghij;","klmno;"]
+    This part is crucial when it comes to languages where order in a sentence matters, such as german
+    """
+    result = []
+    i = 0
+    for j in range(len(str)):
+        if j == len(str)-1:
+            result.append(str[i:j+1])
+        elif str[j] == "," or str[j] == ";":
+            result.append(str[i:j+1])
+            i = j + 1
+    return result
+
 def compare(str1,str2):
     """
     Compares two character strings and returns the distance between them
     """
-    answer = extended_normalize(str1.split())
-    user = extended_normalize(str2.split())
+    answer = extended_normalize(cut(str1))
+    user = extended_normalize(cut(str2))
     total_distance = 0
     for correct_word in answer:
         index, distance = get_closest(correct_word,user)
