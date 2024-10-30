@@ -18,7 +18,7 @@ else:
 if len(sys.argv) >= 4:
     language = sys.argv[3]
 else:
-    language = str(input("Dans quelle langue voulez vous que ces cards vous soient présentées (fr/eng): "))
+    language = str(input("Dans quelle langue voulez vous que ces cartes vous soient présentées (fr/eng): "))
 if len(sys.argv) >= 5:
     save = sys.argv[4] == "o"
 else:
