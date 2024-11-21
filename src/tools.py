@@ -115,6 +115,12 @@ def routine(path:str):
             cards[i][2] = str(max(0,int(float(cards[i][2])) - math.floor(len(cards)/7)))
     fill_csv(path,cards)
     
+def is_in(item,list):
+    for triplet in list:
+        if item[0] == triplet[0] and item[1] == triplet[1] and int(item[2]) == int(triplet[2]):
+            return True
+    return False
+
 def update(path_everything:str,path_other:str):
     """
     Updates the file 'path_everything' with the words from 'path_other'
@@ -128,7 +134,7 @@ def update(path_everything:str,path_other:str):
     
     other_cards = convert_csv(path_other)
     # to ensure the reset of cards in the everything file and add protection regarding duplicates
-    # ajoute de la protection afin d'éviter les doublons
+    # ajout de la protection afin d'éviter les doublons
     new_cards = []
     for item in other_cards:
         if len(item) <= 2:
@@ -139,8 +145,7 @@ def update(path_everything:str,path_other:str):
     other_cards = new_cards 
     everything_cards = convert_csv(path_everything)
     for item in other_cards:
-        print(item)
-        if item in everything_cards:
+        if is_in(item,everything_cards):
             pass
         else:
             everything_cards.append(item)
@@ -258,9 +263,10 @@ def save_score(path:str,score:list):
 # reset("vocabulaire/general.csv")
 # reset("vocabulaire/crucial.csv")
 
-# # Use when update is needed for the everything file
+# Use when update is needed for the everything file
 # update("vocabulaire/everything.csv","vocabulaire/poetic.csv")
 # update("vocabulaire/everything.csv","vocabulaire/general.csv")
+# update("vocabulaire/everything.csv","vocabulaire/idioms.csv")
 
 # # Example usage of Damerau Levenshtein
 # s1 = "kitten"
