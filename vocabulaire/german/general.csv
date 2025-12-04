@@ -51,7 +51,7 @@ un travail en duo,die Partnerarbeit,0
 un travail de groupe,die Gruppenarbeit,0
 appeler,aurufen,0
 marié(e),veriheiratet,0
-Nous havons le petit texte C,wir haben den Kurztext C,0
+Nous avons le petit texte C,wir haben den Kurztext C,0
 Ils travaillent en petits groupes,Sie arbeiten in kleinen Gruppen,0
 La particularité de cette école est qu'ils travaillent en petits groupes,Die Besonderheit in der Schule ist; dass Sie in kleinen Gruppen arbeiten können,0
 le lieu; les lieux,der Ort; die Orte,0
@@ -72,7 +72,7 @@ le calcul,die Rechnung,0
 mieux,besser,0
 pire,schlechter,0
 à proximité de,in der Nach var,0
-le jour de l'unité allemande (la fête nationale),Tag der deutschen Einheit
+le jour de l'unité allemande (la fête nationale),Tag der deutschen Einheit,0
 l'alimentation,die Ernährung,0
 des faits,der Fakten,0
 pauvre en calories,kalorienarm,0
@@ -95,3 +95,90 @@ cependant; neanmoins,allerdings; jedoch,0
 les boissons,die Getränke,0
 indépendant,unabhängig,0
 seulement,lediglich; nur,0
+seul,allein,0
+plus; davantage,mehr,0
+pendant que,während,0
+comme (même niveau),wie,0
+comme (comparaison),als,0
+avoir froid,frieren,0
+confondu,verwirrt,0
+mesurer,messen,0
+aller; marcher,gehen,0
+les difficultés,die Beschwerden,0
+la possibilité (modal),können,0
+le devoir (modal),mussen,0
+la volonté (modal),wollen,0
+le désir (modal),möchten,0
+le droit + obligation (modal),durfen,0
+le conseil + obligation légère,sollen,0
+la tête,der Kopf,0
+les cheveux,das Haar,0
+le visage,das Gesicht,0
+l'oeil,das Auge,0
+l'oreille,das Ohr,0
+le nez,die Nase,0
+la bouche,der Mund,0
+la dent; les dents,der Zahn; die Zähne,0
+la lèvre,die Lippe,0
+la langue,die Zunge,0
+la gorge,der Hals,0
+l'épaule,die Schulter,0
+les maux de tête,die Kopfschmerzen,0
+la fièvre,das Fieber,0
+la toux,der Husten,0
+le rhume,der Schnupfen,0
+le mal de gorge,die Halsschmerzen,0
+la diarrhée,der Durchfall,0
+la nausée,die Übelkeit,0
+le mal de ventre,der Bauchschmerz,0
+les vomissements,das Erbrechen,0
+la fatigue,die Müdigkeit,0
+le rdv,der Termin,0
+l'ordonnance,das Rezept,0
+la pharmarcie,die Apotheke,0
+le médecin,der Arzt; die Ärztin,0
+l'examen,die Untersuchung,0
+l'arrêt maladie,die Krankschreibung,0
+le comprimé,die Tablette,0
+la piqûre,die Spritze,0
+le diagnostic,die Diagnose,0
+le traitement,die Behandlung,0
+se brosser les dents,sich die Zähne putzen,0
+prendre une douche,duschen,0
+se coiffer,sich kämmen,0
+se laver,sich waschen,0
+se raser,sich rasiern,0
+se laver les cheveux,sich die Haare waschen,0
+se maquiller, sich schminken,0
+se reposer,sich ausruhen,0
+se laver les mains,sich die Hände waschen,0
+se sécher les cheveux,sich föhnen,0
+le bras,der Arm,0
+la main,die Hand,0
+le doigt,der Finger,0
+le dos,der Rücken,0
+le ventre,der Bauch,0
+la jambe,das Bein,0
+le genou,das Knie,0
+le pied; les pieds,der Fuss; die Füsse,0
+la peau,die Haut,0
+le coeur,das Herz,0
+le vertige,der Schwindel,0
+les courbatures,die Gliederschmerzen,0
+l'irritation de la gorge,der Hustenreiz,0
+les difficultés respiratoires,die Atembeschwerden,0
+le manque d'appétit,der Appetitlosigkeit,0
+l'allergie,die Allergie,0
+les boutons,der Ausschlage,0
+le malaise,der Kreislaufkollaps,0
+les douleurs,die Schmerzen,0
+la blessure,die Wunde,0
+le bandage,der Verband,0
+la guérison,die Heilung,0
+l'urgence,der Notfall,0
+la carte vitale,der Versicherungskarte,0
+l'ambulance,der Krankenwagen,0
+le temps d'attente,die Wartezeit,0
+prendre un bain, sich baden,0
+se moucher, sich die Nase putzen,0
+prendre soin de soi,sich plfegen,0
